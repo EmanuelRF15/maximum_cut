@@ -12,6 +12,7 @@ O algoritmo exato fixa o vertice 0 no grupo A para eliminar a duplicidade
 entre uma particao e sua inversao. Assim, avalia 2 ** (n - 1) cortes.
 """
 
+import time
 from typing import Iterable, Sequence
 
 Aresta = tuple[int, int, int]
@@ -177,22 +178,56 @@ def main() -> None:
     """Executa os testes e apresenta o exemplo do Maximum Cut."""
     executar_testes()
 
+    # Mesmo grafo simples e conexo nos dois algoritmos para comparacao.
+    # A busca local melhora o guloso, mas nao alcanca o otimo global.
     arestas = [
-        (0, 1, 4),  # A-B
-        (0, 2, 3),  # A-C
-        (0, 3, 2),  # A-D
-        (1, 2, 1),  # B-C
-        (1, 3, 5),  # B-D
-        (2, 3, 4),  # C-D
+        (0, 1, 8),
+        (0, 3, 3),
+        (0, 5, 5),
+        (0, 9, 6),
+        (0, 11, 3),
+        (1, 4, 8),
+        (1, 6, 4),
+        (1, 7, 8),
+        (1, 8, 10),
+        (1, 9, 7),
+        (1, 11, 1),
+        (2, 4, 10),
+        (2, 5, 1),
+        (2, 6, 4),
+        (2, 8, 3),
+        (2, 11, 4),
+        (3, 5, 5),
+        (3, 7, 9),
+        (3, 10, 6),
+        (4, 5, 4),
+        (4, 8, 6),
+        (4, 10, 9),
+        (6, 7, 8),
+        (6, 8, 7),
+        (6, 9, 8),
+        (6, 10, 2),
+        (7, 9, 10),
+        (7, 10, 6),
+        (8, 10, 9),
+        (10, 11, 3),
     ]
-    n = 4
+    n = 12
 
+    # Mede somente a execucao do algoritmo.
+    inicio = time.perf_counter()
     resultado = maximum_cut_exato(n, arestas)
+    tempo_execucao = time.perf_counter() - inicio
 
     print("\nResultado do algoritmo exato:")
+    print("Quantidade de vertices:", n)
+    print("Quantidade de arestas:", len(arestas))
+    print("Soma total dos pesos:", sum(peso for _, _, peso in arestas))
     print("Grupo A:", sorted(resultado["grupo_a"]))
     print("Grupo B:", sorted(resultado["grupo_b"]))
     print("Valor do corte:", resultado["valor"])
+    print(f"Tempo de execucao (segundos): {tempo_execucao:.9f}")
+    print(f"Tempo de execucao (milissegundos): {tempo_execucao * 1000:.6f}")
 
 
 if __name__ == "__main__":
