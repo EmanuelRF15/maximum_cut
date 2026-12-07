@@ -1,0 +1,24 @@
+{
+  "tamanhos": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    30,
+    40
+  ],
+  "densidades": [
+    0.5
+  ],
+  "instancias_por_configuracao": 3,
+  "semente_base": 20261207,
+  "peso_minimo": 1,
+  "peso_maximo": 10,
+  "limite_tempo_exato_s": 120.0,
+  "max_passes": "n (padrao)",
+  "observacao": "Os algoritmos sao deterministas; as sementes geram instancias distintas."
+}
